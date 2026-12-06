@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>미국 ERA 9.00 → 5일 뒤 KBO ERA 1.57: 고우석 MLB 실패의 진짜 원인 — KU-SDA 매거진</title>
+  <style>
+    :root {
+      --ink: #0f172a;
+      --ink-soft: #334155;
+      --muted: #64748b;
+      --accent: #1b365d;
+      --crimson: #b91c1c;
+      --teal: #0f766e;
+      --border: #e2e8f0;
+      --surface: #f8fafc;
+      --bg: #ffffff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: #f1f5f9;
+      color: var(--ink);
+      font-family: "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", -apple-system, sans-serif;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      max-width: 900px;
+      margin: 32px auto;
+      background: var(--bg);
+      padding: 50px 58px 58px;
+      box-shadow: 0 8px 30px rgba(15, 23, 42, 0.06);
+      border-radius: 4px;
+    }
+
+    .masthead {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 9px;
+      margin-bottom: 22px;
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+
+    .masthead .brand {
+      font-weight: 800;
+      color: var(--accent);
+      font-size: 13px;
+    }
+
+    h1 {
+      font-size: 28px;
+      line-height: 1.28;
+      letter-spacing: -0.025em;
+      margin: 0 0 10px;
+      color: var(--ink);
+      font-weight: 800;
+    }
+
+    .subtitle {
+      font-size: 15px;
+      line-height: 1.52;
+      color: var(--ink-soft);
+      margin: 0 0 16px;
+      font-weight: 500;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 0;
+      margin-bottom: 22px;
+    }
+
+    .hero-wrap { margin: 0 0 20px; }
+    .hero-wrap img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      object-position: 50% 12%;
+      border-radius: 3px;
+      display: block;
+    }
+
+    .caption {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 5px;
+      line-height: 1.45;
+    }
+
+    .exec-box {
+      background: var(--surface);
+      border-left: 3.5px solid var(--accent);
+      padding: 15px 19px;
+      margin: 0 0 22px;
+    }
+
+    .exec-box h2 {
+      margin: 0 0 8px;
+      padding: 0;
+      border: none;
+      font-size: 15px;
+      color: var(--accent);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 11px 0 4px;
+    }
+
+    .kpi-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 9px 11px;
+      border-radius: 3px;
+    }
+
+    .kpi-label { font-size: 11px; color: var(--muted); margin-bottom: 3px; }
+    .kpi-val { font-size: 17.5px; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; }
+    .kpi-val.accent { color: var(--accent); }
+    .kpi-val.teal { color: var(--teal); }
+    .kpi-val.crimson { color: var(--crimson); }
+    .kpi-sub { font-size: 11px; color: var(--ink-soft); margin-top: 2px; }
+
+    h2 {
+      font-size: 19px;
+      line-height: 1.35;
+      color: var(--ink);
+      margin: 28px 0 10px;
+      padding-bottom: 5px;
+      border-bottom: 1.5px solid var(--border);
+      letter-spacing: -0.02em;
+      font-weight: 800;
+    }
+
+    h3 {
+      font-size: 14.8px;
+      color: var(--accent);
+      margin: 16px 0 6px;
+      font-weight: 700;
+    }
+
+    p {
+      margin: 0 0 10px;
+      font-size: 14px;
+      color: #1e293b;
+      text-align: justify;
+      word-break: keep-all;
+    }
+
+    ul, ol { margin: 5px 0 11px; padding-left: 19px; }
+    li { margin-bottom: 5px; font-size: 13.6px; color: #1e293b; word-break: keep-all; }
+
+    .figure {
+      margin: 16px 0 18px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 1px solid #e2e8f0;
+      border-radius: 2px;
+      background: #ffffff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 11px 0 15px;
+      font-size: 12px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    th, td {
+      padding: 6px 6.5px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    th {
+      background: var(--surface);
+      font-weight: 700;
+      color: var(--ink);
+      border-top: 1.5px solid var(--ink);
+      border-bottom: 1.5px solid #cbd5e1;
+      font-size: 11.4px;
+      white-space: nowrap;
+    }
+
+    td.num, th.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    td:first-child { white-space: nowrap; }
+
+    tr.highlight td { background: #f8fafc; font-weight: 700; }
+
+    .note-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--teal);
+      padding: 11px 14px;
+      margin: 12px 0 14px;
+      font-size: 13px;
+      color: var(--ink-soft);
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .footer-meta {
+      margin-top: 22px;
+      padding-top: 11px;
+      border-top: 1.5px solid var(--border);
+      font-size: 11.4px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 10.5mm 12.5mm 11mm 12.5mm;
+      }
+      body { background: #ffffff; line-height: 1.48; }
+      .page { max-width: none; margin: 0; padding: 0; box-shadow: none; border-radius: 0; }
+      .masthead { margin-bottom: 9px; padding-bottom: 5px; font-size: 10px; }
+      h1 { font-size: 20px; margin-bottom: 5px; }
+      .subtitle { font-size: 11.5px; margin-bottom: 7px; }
+      .meta { font-size: 10px; padding: 4px 0; margin-bottom: 9px; }
+      .hero-wrap { margin-bottom: 9px; }
+      .hero-wrap img { max-height: 210px; object-position: 50% 10%; }
+      .exec-box { padding: 8.5px 11.5px; margin-bottom: 11px; }
+      .kpi-grid { gap: 7px; margin: 6.5px 0 3px; }
+      .kpi-card { padding: 6px 8px; }
+      .kpi-val { font-size: 14.2px; }
+      .kpi-label, .kpi-sub { font-size: 9.4px; }
+      h2 { font-size: 14.5px; margin: 11px 0 5px; padding-bottom: 3px; break-after: avoid; page-break-after: avoid; }
+      h3 { font-size: 11.8px; margin: 8px 0 3.5px; break-after: avoid; page-break-after: avoid; }
+      p, li { font-size: 10.3px; margin-bottom: 5px; }
+      ul, ol { margin: 2.5px 0 5px; }
+      .figure { margin: 7.5px 0 8.5px; }
+      .caption { font-size: 9px; margin-top: 2.5px; }
+      table { font-size: 9.2px; margin: 5.5px 0 8px; }
+      th, td { padding: 3.5px 5px; }
+      .note-box { padding: 7px 10px; margin: 7px 0 8px; font-size: 9.9px; }
+      .footer-meta { margin-top: 8px; padding-top: 6px; font-size: 9.1px; }
+    }
+  </style>
+</head>
+<body>
+  <article class="page">
+    <div class="masthead">
+      <span class="brand">KU-SDA DATA MAGAZINE</span>
+      <span>KBO–MLB 3D TRACKING FORENSICS · WOO-SUK GO CASE STUDY · 2026.12.06</span>
+    </div>
+
+    <h1>미국 ERA 9.00 → 5일 뒤 KBO ERA 1.57: 3D 트래킹과 호크아이로 해부한 고우석 MLB 실패의 진짜 원인</h1>
+    <p class="subtitle">구속 저하나 이물질이 아니었다. 같은 152km/h가 KBO '상위 1.7%'에서 MLB '하위 0.7%'로 추락한 물리학적 실체와 5일 만의 부활</p>
+
+    <div class="meta">
+      <span><strong>작성</strong> 허창민 (KU-SDA)</span>
+      <span><strong>기준일</strong> 2026년 12월 6일</span>
+      <span><strong>데이터</strong> KBO 3D 1,114구 · AAA 스탯캐스트 1,456구 · MLB 호크아이 86구 · FanGraphs MLB 불펜 293명</span>
+    </div>
+
+    <div class="hero-wrap">
+      <img src="outputs/media/hero_go_woosuk_16x9.jpg" alt="털리도 머드헨스 시절 마운드에서 역투하는 고우석" />
+      <div class="caption">디트로이트 산하 트리플A 털리도 머드헨스 유니폼을 입고 투구하는 고우석(2025년 7월 12일, 워너 파크). 2026년 8월 방출 대기(DFA) 직후 5일 만에 LG로 복귀해 23이닝 ERA 1.57로 KBO를 평정했다. (Minda Haas Kuhlmann, Wikimedia Commons, CC BY 4.0)</div>
+    </div>
+
+    <div class="exec-box">
+      <h2>핵심 요약 (Executive Summary)</h2>
+      <p style="margin-bottom: 5px;">2026년 7월 미네소타 트윈스에서 빅리그 데뷔(ERA 9.00) 후 세인트폴(ERA 12.54)을 거쳐 8월 28일 DFA된 고우석이, 불과 5일 뒤인 9월 4일 KBO LG에 복귀해 <strong>23이닝 ERA 1.57 · FIP 2.36 · CSW% 36.0%(상위 0.7%)</strong>로 폭격한 A–B–A 자연실험을 전수 해부했다.</p>
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">같은 152km/h의 구위 절벽</div>
+          <div class="kpi-val crimson">상위 1.7% → 하위 0.7%</div>
+          <div class="kpi-sub">KBO Stuff+ 116.0 → MLB Stuff+ 82.0 (293명 중 최하위권)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">MLB 좌타자 집중 포화</div>
+          <div class="kpi-val accent">vs 좌타 OPS 1.616</div>
+          <div class="kpi-sub">허용 장타 5/5 전원 좌타 · SL 피타구속도 102.2 mph</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">이물질 징계 전후 회전수</div>
+          <div class="kpi-val teal">2,183 → 2,181 rpm</div>
+          <div class="kpi-sub">회전수 감소 0 · 실제 붕괴는 Zone% 급락·SL 헛스윙 0%</div>
+        </div>
+      </div>
+    </div>
+
+    <h2>1. A–B–A 자연실험: 같은 152km/h가 KBO 상위 1%에서 MLB 하위 0.7%가 되기까지</h2>
+    <p>고우석은 마이너리그에서 내내 무너졌던 것이 아니다. 2024년 적응기(AA ERA 8.04 · AAA FIP 6.00)와 2025년 손가락 골절 재활을 딛고, 러버 위치 이동(-2.63 → -1.48 ft)과 스플리터 장착으로 2025 AAA ERA 3.71까지 반등했다. 특히 <strong>2026년 전반기 디트로이트 산하에서는 AA 이리(13.2이닝 ERA 0.66 · 22K/2BB)와 AAA 털리도(27.2이닝 ERA 2.60 · WHIP 0.98 · 0피홈런 · 피안타율 .162)</strong>를 평정하며 7월 7일 미네소타 빅리그 콜업을 실력으로 따냈다. 그런데 MLB 마운드에 오르자마자 구위 백분위가 수직 낙하했다.</p>
+
+    <figure class="figure">
+      <img src="outputs/figures/fig1_aba_league_cliff.png" alt="고우석 2023–2026 A-B-A 리그 백분위 절벽과 4년 ERA 궤적" />
+      <figcaption class="caption">그림 1. 좌측: 동일 투수의 KBO 2023 → MLB 2026 → 5일 뒤 KBO 2026 복귀 백분위 절벽. 우측: 4년간 KBO·미국 AA/AAA/MLB·복귀 ERA 궤적.</figcaption>
+    </figure>
+
+    <table>
+      <thead>
+        <tr>
+          <th>투구 지표</th>
+          <th class="num">2023 KBO (800구)</th>
+          <th class="num">2026.07 MLB (86구)</th>
+          <th class="num">2026.09 KBO 복귀 (314구)</th>
+          <th>데이터 해석</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="highlight">
+          <td>포심 구속 (km/h)</td><td class="num">151.2 (상위 1.8%)</td><td class="num">152.0 (하위 48.0%)</td><td class="num">151.7 (상위 1.6%)</td><td>MLB에서 더 빨랐으나 MLB 불펜 중앙값(94.6 mph) 미만</td>
+        </tr>
+        <tr class="highlight">
+          <td>구위+ (Stuff+)</td><td class="num">116.0 (상위 1.7%)</td><td class="num">82.0 (하위 0.7%)</td><td class="num">106.5 (상위 19.4%)</td><td>KBO 최상위 구위가 MLB 293명 중 최하위 0.7%로 추락</td>
+        </tr>
+        <tr>
+          <td>제구+ (Location+)</td><td class="num">94.8 (하위 41.7%)</td><td class="num">93.9 (하위 33.8%)</td><td class="num">102.7 (상위 30.6%)</td><td>MLB에서 제구는 버틸 수준 · 결정적 패인은 구위 격차</td>
+        </tr>
+        <tr>
+          <td>종합 투구+ (Pitching+)</td><td class="num">105.5 (상위 14.8%)</td><td class="num">82.9 (하위 4.4%)</td><td class="num">111.8 (상위 5.2%)</td><td>방출 5일 만에 MLB 하위 4.4% → KBO 상위 5.2% 반전</td>
+        </tr>
+        <tr class="highlight">
+          <td>콜+헛스윙률 (CSW%)</td><td class="num">28.9% (상위 13.9%)</td><td class="num">20.9% (하위 0.7%)</td><td class="num">36.0% (상위 0.7%)</td><td>같은 팔로 5일 만에 하위 0.7%에서 상위 0.7%로 극적 역전</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>2. 구종 물리학 해부: 152km/h 포심과 '2.5cm 커터'의 배신</h2>
+    <p>고우석의 MLB 포심(FF)은 구속(94.5 mph · 하위 48.0%), 회전수(2,233 rpm · MLB 평균 2,313), 수직 무브먼트 iVB(14.9 in · 하위 41.0%), 익스텐션(6.28 ft · 하위 36.7%) <strong>4박자가 단 하나도 MLB 평균을 넘지 못했다</strong>. 특히 7월 20일 결정타 허용 시 포심 iVB가 <strong>12.1–12.6인치</strong>까지 떨어지며 피타구속도 <strong>98.4 mph(158.4 km/h)</strong>의 데드존 폭격을 맞았다. KBO 필살기였던 90.5 mph 고속 커터·슬라이더(SL) 역시 수평 변화량이 <strong>-0.97인치(2.5cm 미만)</strong>에 수직 변화 +4.86인치인 어중간한 자이로 커터로 드러나며 <strong>MLB SL Stuff+ 80.9(하위 1.5%) · 피타구속도 102.2 mph</strong>로 초토화됐다.</p>
+
+    <figure class="figure">
+      <img src="outputs/figures/fig2_pitch_shape_and_mlb_stuff_trap.png" alt="고우석 2026 MLB 구종 무브먼트 분포와 볼배합 역설" />
+      <figcaption class="caption">그림 2. 좌측: 미국 우완 투수 분포 및 MLB 30구단 평균 대비 고우석 4구종의 무브먼트 좌표. 우측: 구종별 평균 피타구속도와 구사율·Stuff+의 치명적 역설.</figcaption>
+    </figure>
+
+    <table>
+      <thead>
+        <tr>
+          <th>MLB 구종 (86구)</th>
+          <th class="num">구사율</th>
+          <th class="num">구속</th>
+          <th class="num">회전수</th>
+          <th class="num">iVB (MLB)</th>
+          <th class="num">HB (MLB)</th>
+          <th class="num">Stuff+</th>
+          <th class="num">Pitching+</th>
+          <th class="num">헛스윙률</th>
+          <th class="num">피타구속도</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="highlight">
+          <td>포심 (FF · 34구)</td><td class="num">39.5%</td><td class="num">94.5 mph</td><td class="num">2,233</td><td class="num">14.9 (15.6)</td><td class="num">+7.0 (+7.8)</td><td class="num">79.5</td><td class="num">71.3</td><td class="num">14.3%</td><td class="num">98.4 mph</td>
+        </tr>
+        <tr class="highlight">
+          <td>슬라이더/커터 (SL · 29구)</td><td class="num">33.7%</td><td class="num">90.5 mph</td><td class="num">2,345</td><td class="num">+4.9 (+1.4)</td><td class="num">-1.0 (-4.0)</td><td class="num">80.9</td><td class="num">93.9</td><td class="num">25.0%</td><td class="num">102.2 mph</td>
+        </tr>
+        <tr>
+          <td>커브 (CU · 13구)</td><td class="num">15.1%</td><td class="num">81.4 mph</td><td class="num">2,674</td><td class="num">-13.4 (-10.2)</td><td class="num">-10.5 (-9.1)</td><td class="num">95.0</td><td class="num">70.5</td><td class="num">50.0%</td><td class="num">87.2 mph</td>
+        </tr>
+        <tr>
+          <td>스플리터 (FS · 10구)</td><td class="num">11.6%</td><td class="num">88.8 mph</td><td class="num">1,267</td><td class="num">+6.1 (+2.9)</td><td class="num">+9.0 (+10.6)</td><td class="num">77.0</td><td class="num">106.6</td><td class="num">16.7%</td><td class="num">77.2 mph</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>아이러니는 <strong>볼배합 비중</strong>이었다. 2025 AAA에서 피안타율 .000·헛스윙률 45.5%로 통했고 MLB에서도 <strong>Pitching+ 106.6 · 평균 피타구속도 77.2 mph</strong>를 기록한 스플리터(FS)와, MLB 평균보다 깊게 떨어지며 <strong>헛스윙률 50.0% · Stuff+ 95.0</strong>을 찍은 커브(CU) 비중은 합계 26.7%에 머물렀고, 하위 1–6% 구위인 포심·슬라이더에 <strong>73.3%</strong>를 의존했다.</p>
+
+    <h2>3. 45일 붕괴의 전말: 좌타자 집중 포화와 7월 25일 이물질 징계의 진실</h2>
+    <p>MLB 4경기 좌우 스플릿은 극명했다. 우타자(7타수 2안타 · 장타 0 · OPS .730)는 막았지만, <strong>좌타자에게는 13타수 6안타(2루타 3 · 홈런 2 · OPS 1.616)</strong>로 완전히 무너졌다. 허용한 장타 5개(타구속도 103.1–105.0 mph)가 100% 좌타자였고, 7월 20일 클리블랜드전 1이닝 동안 베일리·할핀·만자도·딜라우터 좌타 4명에게 연달아 103–105 mph 장타를 허용하며 다음 날 강등됐다.</p>
+
+    <figure class="figure">
+      <img src="outputs/figures/fig3_mlb_lhb_autopsy_and_suspension_myth.png" alt="2026 MLB 86구 좌타자 장타 로케이션과 이물질 징계 전후 호크아이 대조" />
+      <figcaption class="caption">그림 3. 좌측: MLB 86구 투구 로케이션과 100% 좌타자 장타 5개. 우측 상단: 징계 전후 회전수 완전 불변 검증. 우측 하단: 실제 세인트폴 붕괴를 부른 존 비율·슬라이더 실종.</figcaption>
+    </figure>
+
+    <div class="note-box">
+      <strong>7월 25일 이물질 징계 전후 호크아이 648구 정밀 대조 (털리도 ERA 2.60 vs 세인트폴 징계 후 ERA 12.54)</strong><br />
+      · <strong>회전수 통념 반박</strong>: 포심 <strong>2,183 → 2,181 rpm</strong>, 커브 <strong>2,520 → 2,580 rpm</strong>, 슬라이더 <strong>2,313 → 2,389 rpm</strong>. 징계 이후 회전수가 떨어진 구종은 단 하나도 없었으며 포심 구속(93.5 mph)과 iVB(16.1 → 15.8 in) 역시 동일했다.<br />
+      · <strong>실제 세인트폴 붕괴 원인</strong>: 전체 존 비율(Zone%)이 <strong>39.5% → 34.9%</strong>로 추락(9.1이닝 11볼넷 · 8월 18일 1이닝 6볼넷 5실점)했고, MLB에서 난타당한 슬라이더 구사율을 <strong>33.7% → 11.8%</strong>로 줄인 데다 구속마저 90.5 → 87.1 mph로 떨어지며 <strong>25구 헛스윙 0개(0.0%)</strong>에 그쳤다.
+    </div>
+
+    <h2>4. 반전 에필로그: 미국이 만든 'KBO 완전체', 그리고 다음 도전자의 조건</h2>
+    <p>8월 30일 FA 선언 후 <strong>단 5일 뒤(9월 4일)</strong> LG 마운드에 복귀한 고우석은 16경기 23이닝 <strong>ERA 1.57 · FIP 2.36 · 28K/6BB · CSW% 36.0%(상위 0.7%)</strong>로 리그를 폭격했다. KBO 2023(800구)과 2026년 9월(314구)을 동일 릴리스 평면(y = 54.3 ft, KBO 리그 중앙값 5.89 ft 불변)으로 정렬해 비교하면, 미국에서의 생존 몸부림이 오히려 <strong>2023년보다 완성된 KBO 최강 불펜</strong>을 만들어냈음이 드러난다.</p>
+
+    <figure class="figure">
+      <img src="outputs/figures/fig4_kbo_evolution_and_mlb_blueprint.png" alt="고우석 2023 vs 2026.09 KBO 3D 진화와 2026 KBO 불펜 포심 분포" />
+      <figcaption class="caption">그림 4. 좌측: 2023 KBO vs 2026년 9월 복귀 후 고우석의 3D 메커니즘·배합·제구 진화. 우측: 2026 KBO 불펜 120명의 포심 구속 vs 수직 무브먼트(iVB)와 MLB 적합 투수군.</figcaption>
+    </figure>
+
+    <ol>
+      <li><strong>KBO 완전체 업그레이드</strong>: 릴리스 높이가 <strong>5.45 → 5.04 ft(-12.5 cm)</strong> 낮아지며 포심 진입각(VAA)이 <strong>-4.14° → -3.58°</strong>로 훨씬 평평해졌고, 포심 일변도(57.8% → 41.7%)에서 벗어나 커터(28.0%)·커브(25.2%)·포크볼(5.1%)을 조합하며 <strong>볼넷률을 11.5% → 6.7%로 반토막</strong> 냈다. 다만 KBO에서도 우타자 피OPS .324 대비 <strong>좌타자 피OPS .714</strong>로 편차가 남아 있어, 2027년 LG 마무리 안착을 위해서는 좌타자 상대 포크볼·커브 활용이 핵심이다.</li>
+      <li><strong>차기 KBO→MLB 포스팅 투수를 위한 교훈</strong>: 그림 4 우측처럼 고우석은 2026 KBO 불펜 구속 2위(151.7 km/h)지만 <strong>KBO 내에서도 수직 무브먼트(iVB 17.3 in)는 리그 중앙값(20.0 in) 아래</strong>였다. 빅리그의 벽을 넘으려면 단순 구속이 아니라 <strong>김택연(150.3 km/h · iVB 23.4 in · Stuff+ 135)·임지민(150.4 · iVB 21.9)·김영우(149.3 · iVB 21.2)</strong>처럼 <strong>고수직 무브먼트와 익스텐션, 그리고 좌타자를 막을 스위퍼·스플리터</strong>를 함께 갖춰야 한다.</li>
+    </ol>
+
+    <div class="footer-meta">
+      <strong>데이터 및 재현 안내</strong> · 원천: 2023·2026 KBO 3D 트래킹(고우석 1,114구 · 리그 882,837구), 자체 KBO Stuff+/Location+/Pitching+, Statiz 공식 기록, MLB Stats API 2026 MLB(86구)·AAA 털리도/세인트폴(648구) 호크아이 투구 데이터, Baseball Savant AAA(1,456구)·MLB 30구단 평균, FanGraphs MLB 불펜 Stuff+(n=293). 파이프라인(<code>compute_go_woosuk_forensics.py</code>)과 시각화 코드(<code>generate_go_woosuk_charts.py</code>)로 본문의 모든 수치와 차트 4종을 100% 재현할 수 있습니다.
+    </div>
+  </article>
+</body>
+</html>
