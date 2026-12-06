@@ -24,4 +24,41 @@
 3. **[그림 3 — MLB 86구 좌타자 장타 로케이션 & 이물질 징계 전후 호크아이 검증](outputs/figures/fig3_mlb_lhb_autopsy_and_suspension_myth.png)**
 4. **[그림 4 — 5일 만의 KBO 3D 진화 & 2026 KBO 불펜 포스팅 교훈](outputs/figures/fig4_kbo_evolution_and_mlb_blueprint.png)**
 
+---
+
+## 저장소 구조 및 공개 데이터 사전
+
+`outputs/data/`에 분석에 쓰인 **정제 CSV 14종과 단일 진실 공급원 JSON(`go_woosuk_forensics_verified.json`)**이 포함되어 있어, 외부 원천 데이터 없이도 클론 직후 요약 검증과 차트 4종 재현이 가능합니다.
+
+| 파일 (`outputs/data/`) | 행 수 | 내용 |
+| :--- | :---: | :--- |
+| `go_aba_percentile_cliff.csv` | 5 | KBO 2023 → MLB 2026 → 5일 뒤 KBO 2026 불펜 백분위 절벽 비교 |
+| `go_2026_mlb_arsenal_audit.csv` | 4 | 2026 MLB 86구 구종별 무브먼트·피타구속도·FanGraphs `Stuff+`/`Pitching+` |
+| `go_2026_us_hawkeye_pitches.csv` | 734 | 2026 MLB(86구) + AAA 털리도·세인트폴(648구) 호크아이 투구별 원본 |
+| `go_2026_us_3phase_hawkeye.csv` | 3 | 2026 미국 3단계(털리도 2.60 → MLB 9.00 → 징계 후 세인트폴 12.54) 요약 |
+| `go_2026_aaa_gamelogs.csv` | 28 | 2026 AAA 경기별 투구 일지 (털리도·세인트폴) |
+| `go_us_career_splits.csv` | 13 | 2024–2026 미국 마이너(R–AAA)·MLB 구단별 통산 성적 |
+| `go_kbo_2023_3d_pitches.csv` / `go_kbo_2026_3d_pitches.csv` | 800 / 314 | 공통 릴리스 평면(`y = 54.3 ft`)으로 정렬한 KBO 2023·2026 3D 투구별 기록 |
+| `go_kbo_2023_vs_2026_3d.csv` / `go_kbo_arsenal_2023_2026.csv` | 2 / 9 | KBO 2023 vs 2026년 9월 복귀 3D 메커니즘·구종 배합 대조 |
+| `go_kbo_platoon_dedup.csv` | 4 | 타석 단위 중복 제거 완료 KBO 좌우 타자 스플릿 (2023·2026) |
+| `aaa_2026_rhp_arsenal_cloud.csv` | 1,270 | 그림 2 배경용 2026 미국 AAA 우완 구종 무브먼트 분포 |
+| `kbo_2026_rp_ff_distribution.csv` / `kbo_2026_top_velocity_rps.csv` | 120 / 15 | 그림 4용 2026 KBO 불펜 120명 포심 구속 vs iVB 분포 및 상위 15인 |
+
+### 바로 실행하기 (외부 원천 데이터 불필요)
+
+```bash
+pip install -r requirements.txt
+python3 portfolio_demo.py              # 핵심 지표 및 검증 요약 출력
+python3 generate_go_woosuk_charts.py   # 본문 차트 4종(PNG·SVG) 즉시 재현
+```
+
+---
+
+## 출처 및 라이선스
+
+- **KBO 3D 투구 트래킹:** Hugging Face `slothman3878/kbo_playbyplay` (`CC-BY-4.0`)
+- **MLB·AAA 투구 트래킹 및 지표:** MLB 공식 Stats API(`statsapi.mlb.com`), Baseball Savant, FanGraphs (비상업적 스포츠 데이터 연구 목적)
+- **대표 사진:** Minda Haas Kuhlmann, Wikimedia Commons (`CC BY 4.0`)
+- **코드 및 원고 라이선스:** [MIT License](LICENSE)
+
 **작성**: 허창민 (KU-SDA)

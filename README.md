@@ -11,7 +11,7 @@
 ## Key Findings
 
 1. **Not a Velocity Collapse — A Brutal League-Baseline Cliff (`KBO 98.3%ile → MLB 0.7%ile Stuff+`)**:
-   - Contrary to popular belief, Go's MLB 4-seam fastball (`94.5 mph / 152.0 km/h`) was actually *faster* than his 2023 KBO median (`151.2 km/h`), and he had dominated Detroit's upper minors in the 2026 first half (`AA Erie 0.66 ERA, 22K/2BB`; `AAA Toledo 2.60 ERA, 0.98 WHIP, 0 HR`).
+   - Contrary to popular belief, Go's MLB 4-seam fastball (`94.5 mph / 152.0 km/h`) was actually faster than his 2023 KBO median (`151.2 km/h`), and he dominated Detroit's upper minors in the 2026 first half (`AA Erie 0.66 ERA, 22K/2BB`; `AAA Toledo 2.60 ERA, 0.98 WHIP, 0 HR`).
    - Yet in MLB, all four fastball pillars sat below the MLB reliever median (`94.5 mph` = `48.0%ile`, `6.28 ft` extension = `36.7%ile`, `14.9 in` iVB = `41.0%ile`, `2,233 rpm` vs MLB avg `2,313 rpm`). Result: **FanGraphs MLB `Stuff+ 82.0` (`0.7%ile` of 293 relievers)** and **`FF Stuff+ 79.5` (`5.8%ile`, `98.4 mph` avg exit velo allowed)** — while `Location+` (`93.9`, `33.8%ile`) was playable.
 2. **The `< 1-Inch` Cutter/Slider Trap & Pitch-Mix Paradox**:
    - His signature KBO `90.5 mph` hard cutter/slider measured **`-0.97 in` horizontal break** (`< 2.5 cm`) with `+4.86 in` vertical rise — grading **`MLB SL Stuff+ 80.9` (`1.5%ile`)** and getting crushed at **`102.2 mph` avg exit velocity**.
@@ -36,11 +36,72 @@
 
 ---
 
-## Reproducibility
+## Repository Structure & Data Dictionary
+
+```text
+├── compute_go_woosuk_forensics.py         # Full KBO 3D + MLB/AAA Hawk-Eye & benchmark pipeline (CLI)
+├── generate_go_woosuk_charts.py           # Standalone Matplotlib 4-figure generator (300 DPI PNG + SVG)
+├── portfolio_demo.py                      # Zero-external-data verification CLI summary
+├── ku_sda_go_woosuk_mlb_forensics.md      # Editorial feature article (Korean Markdown)
+├── ku_sda_go_woosuk_mlb_forensics.html    # Web & print-ready editorial HTML
+├── ku_sda_go_woosuk_mlb_forensics.pdf     # 3-page headerless print magazine PDF
+├── requirements.txt                       # Python dependencies
+├── LICENSE                                # MIT License (code & prose)
+└── outputs/
+    ├── go_woosuk_forensics_verified.json  # Single-source-of-truth verified metrics JSON
+    ├── data/                              # 14 exported UTF-8-SIG analysis CSVs (see table below)
+    ├── figures/                           # 4 publication figures (PNG 300 DPI + SVG)
+    └── media/                             # 16:9 CC BY 4.0 hero photograph
+```
+
+| File (`outputs/data/`) | Rows | Description |
+| :--- | :---: | :--- |
+| `go_aba_percentile_cliff.csv` | 5 | A–B–A league percentile comparison (`KBO 2023 → MLB 2026 → KBO Sept 2026`) |
+| `go_2026_mlb_arsenal_audit.csv` | 4 | MLB 2026 86-pitch breakdown (`FF/SL/CU/FS` movement, EV, FanGraphs `Stuff+`/`Pitching+`) |
+| `go_2026_us_hawkeye_pitches.csv` | 734 | Pitch-by-pitch 2026 MLB (86) + AAA Toledo/St. Paul (648) Hawk-Eye tracking |
+| `go_2026_us_3phase_hawkeye.csv` | 3 | 3-phase summary (`Toledo ERA 2.60 → MLB ERA 9.00 → Post-Suspension St. Paul ERA 12.54`) |
+| `go_2026_aaa_gamelogs.csv` | 28 | Official 2026 Triple-A game-by-game pitching logs (`Toledo` & `St. Paul`) |
+| `go_us_career_splits.csv` | 13 | Complete 2024–2026 US minor/major league team-level splits (`R` through `MLB`) |
+| `go_kbo_2023_3d_pitches.csv` | 800 | Go Woo-suk 2023 KBO 3D pitches aligned to common release plane (`y = 54.3 ft`) |
+| `go_kbo_2026_3d_pitches.csv` | 314 | Go Woo-suk Sept 2026 KBO return 3D pitches aligned to `y = 54.3 ft` |
+| `go_kbo_2023_vs_2026_3d.csv` | 2 | Pre-US vs post-US KBO 3D biomechanical & pitch-mix comparison |
+| `go_kbo_arsenal_2023_2026.csv` | 9 | Pitch-type 3D summary across KBO 2023 and Sept 2026 |
+| `go_kbo_platoon_dedup.csv` | 4 | Deduplicated PA-level KBO LHB vs RHB platoon splits (2023 & 2026) |
+| `aaa_2026_rhp_arsenal_cloud.csv` | 1,270 | 2026 AAA RHP pitch-movement cloud (`FF/SL/FC/CU/FS`, `>=80` pitches) for Fig 2 |
+| `kbo_2026_rp_ff_distribution.csv` | 120 | 2026 KBO reliever fastball velocity vs 3D iVB distribution for Fig 4 |
+| `kbo_2026_top_velocity_rps.csv` | 15 | Top 15 KBO 2026 velocity relievers for MLB translation benchmarking |
+
+---
+
+## Quickstart & Reproducibility
+
+### 1. Instant Verification & Chart Regeneration (No External Raw Files Required)
 
 ```bash
-python3 compute_go_woosuk_forensics.py
+pip install -r requirements.txt
+python3 portfolio_demo.py
 python3 generate_go_woosuk_charts.py
 ```
+
+### 2. Full Raw-Data Pipeline Reproduction
+
+Raw league-wide Parquet files (`882,837` KBO pitches) and external Savant/FanGraphs scans are excluded from Git tracking. Supply local paths via CLI flags (MLB/AAA game logs and pitch tracking are fetched live from the official MLB Stats API):
+
+```bash
+python3 compute_go_woosuk_forensics.py \
+  --kbo-pbp-dir /path/to/hf_kbo_pbp \
+  --kbo-stuff-csv /path/to/kbo_stuff_location_pitching_plus_2023_2026.csv \
+  --mlb-dir /path/to/mlb_league_scan \
+  --out-dir outputs
+```
+
+---
+
+## Data Sources, Attribution & License
+
+- **KBO 3D Pitch Tracking (2023–2026):** `slothman3878/kbo_playbyplay` on Hugging Face (`CC-BY-4.0`).
+- **MLB & Triple-A Pitch Tracking / Game Logs:** Official MLB Stats API (`statsapi.mlb.com`), Baseball Savant, and FanGraphs (`Stuff+`/`Location+`/`Pitching+`), analyzed strictly for non-commercial sports analytics research.
+- **Hero Photograph:** Minda Haas Kuhlmann, *Woo-Suk Go pitching for the Toledo Mud Hens at Werner Park* (July 12, 2025), Wikimedia Commons (`CC BY 4.0`).
+- **Code & Editorial License:** Released under the [MIT License](LICENSE).
 
 **Author**: Changmin Heo (`허창민`, KU-SDA)
